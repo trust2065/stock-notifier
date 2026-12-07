@@ -90,6 +90,12 @@ To send a basic connectivity test without fetching market data:
 python send_message.py
 ```
 
+To send the Sydney weather forecast locally:
+
+```bash
+python weather_notifier.py
+```
+
 ## Customize the monitored stock
 
 The symbol, data period, and interval are defined in
@@ -154,16 +160,50 @@ permission for this repository. The request body can be:
 Before relying on the scheduler, open **Actions > Stock notifier** and use
 **Run workflow** to verify the workflow and repository secrets.
 
+### Schedule the Sydney weather notifier
+
+The weather workflow in
+[`.github/workflows/weather-notifier.yml`](.github/workflows/weather-notifier.yml)
+uses `workflow_dispatch`, so configure a separate daily job in cron-job.org:
+
+- Schedule: every day at **08:00**, with the **Australia/Sydney** timezone
+- Method: `POST`
+- URL:
+
+  ```text
+  https://api.github.com/repos/trust2065/stock-notifier/actions/workflows/weather-notifier.yml/dispatches
+  ```
+
+- Headers: use the same `Accept`, `X-GitHub-Api-Version`, and
+  `Authorization: Bearer <GITHUB_TOKEN>` headers as the stock job
+- Body:
+
+  ```json
+  {"ref":"main"}
+  ```
+
+The weather notifier uses the existing `TELEGRAM_TOKEN` and `CHANNEL_ID`
+repository secrets and sends the morning, noon, and evening forecast to the
+same Telegram destinations. It uses Open-Meteo's Sydney hourly forecast and
+includes apparent temperature, rain probability, wind speed, and a clothing
+suggestion. The suggestion is a simple heuristic: it recommends short sleeves
+when the day's warmest apparent temperature is at least 22°C and the coldest
+is above 14°C; otherwise it recommends long sleeves. It adds a jacket when the
+coldest apparent temperature is at most 18°C, the day's range is at least 7°C,
+or wind reaches 25 km/h, and rain gear when rain probability reaches 40%.
+
 ## Project structure
 
 | File | Purpose |
 | --- | --- |
 | [`bot.py`](bot.py) | Application entry point; fetches data and sends the notification |
+| [`weather_notifier.py`](weather_notifier.py) | Fetches and sends the daily Sydney weather forecast |
 | [`fetch_stock.py`](fetch_stock.py) | Downloads prices and calculates stochastic `%K` and `%D` |
 | [`send_message.py`](send_message.py) | Sends messages through the Telegram Bot API |
 | [`get_env.py`](get_env.py) | Loads and validates Telegram configuration |
 | [`requirements.txt`](requirements.txt) | Python dependencies |
 | [`.github/workflows/stock-notifier.yml`](.github/workflows/stock-notifier.yml) | Manual GitHub Actions workflow |
+| [`.github/workflows/weather-notifier.yml`](.github/workflows/weather-notifier.yml) | Manual weather workflow, triggered by cron-job.org |
 
 ## Troubleshooting
 
