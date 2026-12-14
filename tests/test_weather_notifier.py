@@ -55,6 +55,10 @@ class WeatherNotifierTests(unittest.TestCase):
             [forecast.temperature for forecast in forecasts],
             [8, 12, 17],
         )
+        request_params = get.call_args.kwargs["params"]
+        self.assertEqual(request_params["latitude"], -33.8157)
+        self.assertEqual(request_params["longitude"], 151.1668)
+        self.assertEqual(request_params["timezone"], "Australia/Sydney")
         get.return_value.raise_for_status.assert_called_once_with()
 
     def test_warm_day_with_cool_evening_recommends_jacket(self) -> None:
@@ -102,6 +106,7 @@ class WeatherNotifierTests(unittest.TestCase):
 
         message = format_weather_message(forecasts)
 
+        self.assertTrue(message.startswith("Lane Cove 今日天氣"))
         self.assertIn("08:00 早上", message)
         self.assertIn("12:00 中午", message)
         self.assertIn("17:00 傍晚", message)

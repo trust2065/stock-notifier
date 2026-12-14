@@ -2,7 +2,7 @@
 
 這份指南說明如何用 cron-job.org 定時觸發本 repo 的 GitHub Actions。股票和天氣通知可以共用同一個 GitHub Token，但要各自建立排程，因為它們呼叫不同的 workflow。
 
-## 天氣通知：雪梨每天早上 8 點
+## 天氣通知：Lane Cove 每天早上 8 點
 
 ### 1. 建立排程
 
@@ -10,7 +10,7 @@
 
 | 欄位 | 設定 |
 | --- | --- |
-| Title / 名稱 | `Sydney weather notifier` |
+| Title / 名稱 | `Lane Cove weather notifier` |
 | URL | `https://api.github.com/repos/trust2065/stock-notifier/actions/workflows/weather-notifier.yml/dispatches` |
 | Request method / 方法 | `POST` |
 | Schedule / 排程 | 每天 08:00 |
@@ -43,7 +43,7 @@
 
 ### 4. 測試
 
-先在 GitHub 的 **Actions > Sydney weather notifier** 頁面手動執行一次，確認 workflow 和 Telegram repository secrets 可用。之後可在 cron-job.org 對此 job 執行一次測試；成功時會啟動 workflow 並傳送天氣通知。
+先在 GitHub 的 **Actions > Lane Cove weather notifier** 頁面手動執行一次，確認 workflow 和 Telegram repository secrets 可用。之後可在 cron-job.org 對此 job 執行一次測試；成功時會啟動 workflow 並傳送 Lane Cove 天氣通知。
 
 ## 股票通知排程
 

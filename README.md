@@ -160,7 +160,7 @@ permission for this repository. The request body can be:
 Before relying on the scheduler, open **Actions > Stock notifier** and use
 **Run workflow** to verify the workflow and repository secrets.
 
-### Schedule the Sydney weather notifier
+### Schedule the Lane Cove weather notifier
 
 The weather workflow in
 [`.github/workflows/weather-notifier.yml`](.github/workflows/weather-notifier.yml)
@@ -184,7 +184,7 @@ uses `workflow_dispatch`, so configure a separate daily job in cron-job.org:
 
 The weather notifier uses the existing `TELEGRAM_TOKEN` and `CHANNEL_ID`
 repository secrets and sends the morning, noon, and evening forecast to the
-same Telegram destinations. It uses Open-Meteo's Sydney hourly forecast and
+same Telegram destinations. It uses Open-Meteo's Lane Cove hourly forecast and
 includes apparent temperature, rain probability, wind speed, and a clothing
 suggestion. The suggestion is a simple heuristic: it recommends short sleeves
 when the day's warmest apparent temperature is at least 22°C and the coldest
@@ -197,7 +197,7 @@ or wind reaches 25 km/h, and rain gear when rain probability reaches 40%.
 | File | Purpose |
 | --- | --- |
 | [`bot.py`](bot.py) | Application entry point; fetches data and sends the notification |
-| [`weather_notifier.py`](weather_notifier.py) | Fetches and sends the daily Sydney weather forecast |
+| [`weather_notifier.py`](weather_notifier.py) | Fetches and sends the daily Lane Cove weather forecast |
 | [`fetch_stock.py`](fetch_stock.py) | Downloads prices and calculates stochastic `%K` and `%D` |
 | [`send_message.py`](send_message.py) | Sends messages through the Telegram Bot API |
 | [`get_env.py`](get_env.py) | Loads and validates Telegram configuration |

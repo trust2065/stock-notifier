@@ -5,6 +5,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 SYDNEY_TIMEZONE = "Australia/Sydney"
+WEATHER_LOCATION = "Lane Cove"
+WEATHER_LATITUDE = -33.8157
+WEATHER_LONGITUDE = 151.1668
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 FORECAST_TIMES = (
     ("早上", 8),
@@ -45,8 +48,8 @@ def fetch_weather_forecast() -> list[HourlyForecast]:
     response = requests.get(
         OPEN_METEO_URL,
         params={
-            "latitude": -33.8688,
-            "longitude": 151.2093,
+            "latitude": WEATHER_LATITUDE,
+            "longitude": WEATHER_LONGITUDE,
             "hourly": (
                 "temperature_2m,apparent_temperature,"
                 "precipitation_probability,wind_speed_10m,weather_code"
@@ -132,7 +135,7 @@ def recommend_clothing(forecasts: list[HourlyForecast]) -> str:
 
 
 def format_weather_message(forecasts: list[HourlyForecast]) -> str:
-    lines = ["雪梨今日天氣"]
+    lines = [f"{WEATHER_LOCATION} 今日天氣"]
     for forecast in forecasts:
         description = _weather_description(forecast.weather_code)
         lines.append(
