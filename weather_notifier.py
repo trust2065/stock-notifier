@@ -4,10 +4,10 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-SYDNEY_TIMEZONE = "Australia/Sydney"
-WEATHER_LOCATION = "Lane Cove"
-WEATHER_LATITUDE = -33.8157
-WEATHER_LONGITUDE = 151.1668
+WEATHER_TIMEZONE = "Asia/Taipei"
+WEATHER_LOCATION = "台北"
+WEATHER_LATITUDE = 25.05306
+WEATHER_LONGITUDE = 121.52639
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 FORECAST_TIMES = (
     ("早上", 8),
@@ -54,7 +54,7 @@ def fetch_weather_forecast() -> list[HourlyForecast]:
                 "temperature_2m,apparent_temperature,"
                 "precipitation_probability,wind_speed_10m,weather_code"
             ),
-            "timezone": SYDNEY_TIMEZONE,
+            "timezone": WEATHER_TIMEZONE,
             "forecast_days": 1,
         },
         timeout=15,
@@ -81,7 +81,7 @@ def fetch_weather_forecast() -> list[HourlyForecast]:
     if any(not isinstance(items, list) or len(items) != len(times) for items in values.values()):
         raise ValueError("Weather response has incomplete hourly forecast data")
 
-    today = datetime.now(ZoneInfo(SYDNEY_TIMEZONE)).date()
+    today = datetime.now(ZoneInfo(WEATHER_TIMEZONE)).date()
     forecasts = []
     for label, target_hour in FORECAST_TIMES:
         index = next(

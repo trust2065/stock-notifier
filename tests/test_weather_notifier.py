@@ -32,7 +32,7 @@ class WeatherNotifierTests(unittest.TestCase):
     def test_fetch_weather_forecast_selects_sydney_hours(
         self, get: Mock
     ) -> None:
-        today = datetime.now(ZoneInfo("Australia/Sydney")).date().isoformat()
+        today = datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
         times = [f"{today}T{hour:02}:00" for hour in range(24)]
         get.return_value.json.return_value = {
             "hourly": {
@@ -56,9 +56,9 @@ class WeatherNotifierTests(unittest.TestCase):
             [8, 12, 17],
         )
         request_params = get.call_args.kwargs["params"]
-        self.assertEqual(request_params["latitude"], -33.8157)
-        self.assertEqual(request_params["longitude"], 151.1668)
-        self.assertEqual(request_params["timezone"], "Australia/Sydney")
+        self.assertEqual(request_params["latitude"], 25.05306)
+        self.assertEqual(request_params["longitude"], 121.52639)
+        self.assertEqual(request_params["timezone"], "Asia/Taipei")
         get.return_value.raise_for_status.assert_called_once_with()
 
     def test_warm_day_with_cool_evening_recommends_jacket(self) -> None:
@@ -106,7 +106,7 @@ class WeatherNotifierTests(unittest.TestCase):
 
         message = format_weather_message(forecasts)
 
-        self.assertTrue(message.startswith("Lane Cove 今日天氣"))
+        self.assertTrue(message.startswith("台北 今日天氣"))
         self.assertIn("08:00 早上", message)
         self.assertIn("12:00 中午", message)
         self.assertIn("17:00 傍晚", message)
